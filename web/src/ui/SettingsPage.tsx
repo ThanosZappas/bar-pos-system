@@ -3,7 +3,9 @@ import { getLang, LANGS, setLang, t, type Key, type Lang } from '../i18n';
 import { saveSettings, useSettings, type Settings } from '../data/payments';
 import { ErrorText, Field } from './Fields';
 
-/** Admin settings: language of this dashboard (stored in this browser) and the summary header. */
+import { getTheme, setTheme, THEMES } from '../lib/appearance';
+
+/** Admin settings: language and appearance of this dashboard (stored in this browser) and the summary header. */
 export function SettingsPage() {
   const current = useSettings();
   const [form, setForm] = useState<Settings>(current);
@@ -23,6 +25,7 @@ export function SettingsPage() {
     }
   }
 
+  const [appearance, setAppearance] = useState(getTheme());
   return (
     <section class="page">
       <h1 class="section-label">{t('settings.title')}</h1>
@@ -45,6 +48,26 @@ export function SettingsPage() {
           ))}
         </div>
         <p class="field-hint">{t('settings.languageNote')}</p>
+      </div>
+      <div class="card form wide">
+        <h2 class="section-label">{t('settings.appearance')}</h2>
+        <div class="method-toggle" role="radiogroup" aria-label={t('settings.appearance')}>
+          {THEMES.map((theme) => (
+            <button
+              type="button"
+              role="radio"
+              aria-checked={appearance === theme}
+              class={`tab-btn${appearance === theme ? ' active' : ''}`}
+              onClick={() => {
+                setTheme(theme);
+                setAppearance(theme);
+              }}
+            >
+              {t(`appearance.${theme}` as Key)}
+            </button>
+          ))}
+        </div>
+        <p class="field-hint">{t('settings.appearanceNote')}</p>
       </div>
       <form class="card form wide" onSubmit={submit}>
         <h2 class="section-label">{t('settings.receipt')}</h2>

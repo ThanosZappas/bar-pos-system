@@ -308,5 +308,10 @@
   "nav.home": "Home",
   "menu.soldOut": "Sold out",
   "menu.markSoldOut": "Mark sold out",
-  "menu.backIn": "Available again"
+  "menu.backIn": "Available again",
+  "settings.appearance": "Appearance",
+  "settings.appearanceNote": "Stored in this browser. The phone app has the same choice in its Settings.",
+  "appearance.dark": "Dark",
+  "appearance.cream": "Light · cream",
+  "appearance.white": "Light · white"
 }

@@ -38,6 +38,9 @@ class AppContainer(context: Context) {
 
     val users: UsersRepository? = firebase?.let { UsersRepository(it.firestore, it.api) }
 
+    /** Dark, Cream or White, saved per person on this phone. */
+    val appearance = gr.barlab.negroni.ui.theme.Appearance(context)
+
     /** Profile icons and pictures. */
     val profiles: ProfileRepository? = firebase?.let { ProfileRepository(it.firestore, it.api) }
 

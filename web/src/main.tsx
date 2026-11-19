@@ -1,6 +1,10 @@
 import { render } from 'preact';
 import './styles/tokens.css';
 import './styles/base.css';
+import { applyTheme } from './lib/appearance';
+
+// Before the first paint, so a light dashboard never flashes dark.
+applyTheme();
 import { firebase } from './firebase';
 import { getLang, t } from './i18n';
 import { useSession } from './session';

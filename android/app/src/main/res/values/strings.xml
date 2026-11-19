@@ -383,4 +383,10 @@
     <string name="menu_sold_out_hint">See the whole menu and mark items sold out (or available again). Sold-out items stay on the menu but cannot be ordered, on every phone.</string>
     <string name="move_table_short">Move table</string>
     <string name="crop_rotation">Rotation</string>
+
+    <!-- Appearance -->
+    <string name="settings_appearance">Appearance</string>
+    <string name="appearance_dark">Dark</string>
+    <string name="appearance_cream">Light · cream</string>
+    <string name="appearance_white">Light · white</string>
 </resources>

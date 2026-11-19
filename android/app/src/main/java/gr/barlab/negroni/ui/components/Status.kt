@@ -15,7 +15,9 @@ import gr.barlab.negroni.domain.TableStatus
 import gr.barlab.negroni.ui.theme.BarLabColors
 import gr.barlab.negroni.ui.theme.Spacing
 
-/** Status colours from design/tokens.md. */
+/** Status colours from design/tokens.md, in the current appearance. */
+@androidx.compose.runtime.Composable
+@androidx.compose.runtime.ReadOnlyComposable
 fun TableStatus.color(): Color = when (this) {
     TableStatus.Free -> BarLabColors.LineStrong
     TableStatus.Preparing -> BarLabColors.Gold
@@ -32,6 +34,8 @@ fun TableStatus.label(): Int = when (this) {
     TableStatus.Paid -> R.string.table_status_paid
 }
 
+@androidx.compose.runtime.Composable
+@androidx.compose.runtime.ReadOnlyComposable
 fun RoundStatus.color(): Color = when (this) {
     RoundStatus.Preparing -> BarLabColors.Gold
     RoundStatus.Served -> BarLabColors.Slate

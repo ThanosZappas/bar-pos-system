@@ -80,6 +80,7 @@ fun SignedInApp(
     profiles: ProfileRepository?,
     phone: PhoneRepository,
     fingerprint: Fingerprint?,
+    appearance: gr.barlab.negroni.ui.theme.Appearance,
     sync: SyncMonitor?,
     nowMs: Long,
     shiftOver: Boolean,
@@ -169,7 +170,7 @@ fun SignedInApp(
             when (val screen = nav.current) {
                 Screen.Home -> HomeScreen(user, tables, states, orders, tab = homeTab, onTab = { homeTab = it }, onTableClick = { nav.go(Screen.Table(it.id)) }, onSettings = { nav.go(Screen.Settings) }, onServe = serveWithUndo, onStaff = { nav.go(Screen.Staff) }, onUsers = { nav.go(Screen.Users) }, nowMs = nowMs, photo = myPhoto, onSwitchUser = onSwitchUser)
                 Screen.Settings -> SettingsScreen(
-                    user, profiles, myPhoto, fingerprint,
+                    user, profiles, myPhoto, fingerprint, appearance,
                     onBack = nav::back,
                     onChangePin = { nav.go(Screen.ChangePin) },
                     onMenu = { nav.go(Screen.Menu) },

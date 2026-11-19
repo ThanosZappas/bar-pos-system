@@ -371,4 +371,10 @@
     <string name="menu_sold_out_hint">Δείτε όλο το μενού και σημειώστε ό,τι εξαντλήθηκε (ή είναι ξανά διαθέσιμο). Τα εξαντλημένα μένουν στο μενού αλλά δεν παραγγέλνονται, σε κάθε τηλέφωνο.</string>
     <string name="move_table_short">Αλλαγή τραπεζιού</string>
     <string name="crop_rotation">Γωνία</string>
+
+    <!-- Εμφάνιση -->
+    <string name="settings_appearance">Εμφάνιση</string>
+    <string name="appearance_dark">Σκούρο</string>
+    <string name="appearance_cream">Ανοιχτό · κρεμ</string>
+    <string name="appearance_white">Ανοιχτό · λευκό</string>
 </resources>

@@ -85,13 +85,14 @@ fun PhotoCropDialog(source: Bitmap, onCancel: () -> Unit, onDone: (Bitmap) -> Un
                         }
                     },
             ) {
+                val guide = BarLabColors.Gold.copy(alpha = 0.3f)
                 Canvas(Modifier.fillMaxSize()) {
                     drawIntoCanvas { it.nativeCanvas.drawBitmap(source, frame.matrix(source.width, source.height, size.width), paint) }
                     // Thirds, to help centre a face.
                     val third = size.width / 3
                     for (i in 1..2) {
-                        drawLine(BarLabColors.Gold.copy(alpha = 0.3f), Offset(third * i, 0f), Offset(third * i, size.height), 1f)
-                        drawLine(BarLabColors.Gold.copy(alpha = 0.3f), Offset(0f, third * i), Offset(size.width, third * i), 1f)
+                        drawLine(guide, Offset(third * i, 0f), Offset(third * i, size.height), 1f)
+                        drawLine(guide, Offset(0f, third * i), Offset(size.width, third * i), 1f)
                     }
                 }
             }

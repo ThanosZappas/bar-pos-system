@@ -20,6 +20,9 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.unit.dp
 import gr.barlab.negroni.profile.ProfileRepository
 import gr.barlab.negroni.auth.Fingerprint
+import gr.barlab.negroni.ui.theme.AppTheme
+import gr.barlab.negroni.ui.theme.Appearance
+import androidx.compose.runtime.collectAsState
 import gr.barlab.negroni.ui.auth.FingerprintSetting
 import gr.barlab.negroni.ui.profile.ProfileAvatar
 import gr.barlab.negroni.ui.profile.ProfileLookEditor
@@ -57,6 +60,7 @@ fun SettingsScreen(
     profiles: ProfileRepository?,
     photo: ImageBitmap?,
     fingerprint: Fingerprint?,
+    appearance: Appearance,
     onBack: () -> Unit,
     onChangePin: () -> Unit,
     onMenu: () -> Unit,
@@ -110,6 +114,27 @@ fun SettingsScreen(
             Text(stringResource(R.string.tab_menu).caps(), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
             Text(stringResource(R.string.menu_sold_out_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             OutlinedButton(onClick = onMenu) { Text(stringResource(R.string.settings_open_menu).caps(), style = MaterialTheme.typography.labelLarge) }
+
+            HorizontalDivider(color = BarLabColors.Line)
+            Text(stringResource(R.string.settings_appearance).caps(), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+            val theme by appearance.theme.collectAsState()
+            Column(Modifier.selectableGroup()) {
+                listOf(
+                    AppTheme.Dark to R.string.appearance_dark,
+                    AppTheme.Cream to R.string.appearance_cream,
+                    AppTheme.White to R.string.appearance_white,
+                ).forEach { (option, label) ->
+                    Row(
+                        Modifier.fillMaxWidth()
+                            .selectable(selected = option == theme, role = SemanticsRole.RadioButton, onClick = { appearance.choose(option) })
+                            .padding(vertical = Spacing.s),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = option == theme, onClick = null)
+                        Text(stringResource(label), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(start = Spacing.m))
+                    }
+                }
+            }
 
             HorizontalDivider(color = BarLabColors.Line)
             Text(stringResource(R.string.settings_language).caps(), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)

@@ -1,35 +1,44 @@
 package gr.barlab.negroni.ui.theme
 
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.unit.dp
 
-// The site is dark-only, so the app is too.
-private val BarLabColorScheme = darkColorScheme(
-    primary = BarLabColors.Gold,
-    onPrimary = BarLabColors.Bg,
-    primaryContainer = BarLabColors.GoldTint,
-    onPrimaryContainer = BarLabColors.Gold,
-    secondary = BarLabColors.Desc,
-    onSecondary = BarLabColors.Bg,
-    tertiary = BarLabColors.Slate,
-    background = BarLabColors.Bg,
-    onBackground = BarLabColors.Text,
-    surface = BarLabColors.Bg,
-    onSurface = BarLabColors.Text,
-    surfaceVariant = BarLabColors.LineFaint,
-    onSurfaceVariant = BarLabColors.Muted,
-    surfaceContainer = BarLabColors.LineFaint,
-    outline = BarLabColors.LineStrong,
-    outlineVariant = BarLabColors.Line,
-    error = BarLabColors.Error,
-    onError = BarLabColors.Text,
-)
+/** Material's roles filled from a palette, so standard components follow the chosen appearance. */
+private fun colorScheme(p: BarLabPalette): ColorScheme {
+    val base = if (p.isLight) lightColorScheme() else darkColorScheme()
+    return base.copy(
+        primary = p.Gold,
+        onPrimary = p.OnGold,
+        primaryContainer = p.GoldTint,
+        onPrimaryContainer = p.Gold,
+        secondary = p.Desc,
+        onSecondary = p.OnGold,
+        tertiary = p.Slate,
+        background = p.Bg,
+        onBackground = p.Text,
+        surface = p.Bg,
+        onSurface = p.Text,
+        surfaceVariant = p.LineFaint,
+        onSurfaceVariant = p.Muted,
+        surfaceContainer = if (p.isLight) p.Surface else p.LineFaint,
+        surfaceContainerLow = if (p.isLight) p.Surface else p.LineFaint,
+        surfaceContainerHigh = if (p.isLight) p.Surface else p.LineFaint,
+        surfaceContainerHighest = if (p.isLight) p.LineFaint else p.Line,
+        outline = p.LineStrong,
+        outlineVariant = p.Line,
+        error = p.Error,
+        onError = if (p.isLight) p.Surface else p.Text,
+    )
+}
 
 // No border radius on the site: square corners, 2dp at most.
 private val BarLabShapes = Shapes(
@@ -40,14 +49,14 @@ private val BarLabShapes = Shapes(
     extraLarge = RoundedCornerShape(2.dp),
 )
 
+/** The app's look in the chosen appearance (Dark by default; Settings → Appearance). */
 @Composable
-fun BarLabTheme(content: @Composable () -> Unit) {
+fun BarLabTheme(theme: AppTheme = AppTheme.Dark, content: @Composable () -> Unit) {
     val resources = LocalResources.current
     val typography = remember(resources) { barLabTypography(BarLabFonts(resources)) }
-    MaterialTheme(
-        colorScheme = BarLabColorScheme,
-        typography = typography,
-        shapes = BarLabShapes,
-        content = content,
-    )
+    val palette = Palettes.of(theme)
+    val scheme = remember(theme) { colorScheme(palette) }
+    CompositionLocalProvider(LocalBarLabPalette provides palette) {
+        MaterialTheme(colorScheme = scheme, typography = typography, shapes = BarLabShapes, content = content)
+    }
 }

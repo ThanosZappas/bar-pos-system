@@ -45,6 +45,9 @@ fun RootScreen(container: AppContainer) {
         return
     }
     val session by sessions.session.collectAsStateWithLifecycle(initialValue = Session.Loading)
+    // Each person's own appearance; signed out, the phone's last one.
+    val signedInUid = (session as? Session.Active)?.user?.uid
+    LaunchedEffect(signedInUid, session is Session.Loading) { if (session !is Session.Loading) container.appearance.signedIn(signedInUid) }
     val syncStatus by (container.sync?.status ?: flowOf(SyncStatus.Synced)).collectAsStateWithLifecycle(initialValue = SyncStatus.Synced)
 
     // Logins last until the next 18:00. Checked every 30 s; the sign-out waits until every queued
@@ -84,7 +87,7 @@ fun RootScreen(container: AppContainer) {
             s.user.mustChangePassword -> ChangePasswordScreen(sessions, s.user)
             !s.user.pinSet -> SetPinScreen(phone, s.user, changing = false, onCancel = sessions::signOut)
             else -> SignedInApp(
-                s.user, catalog, orders, shifts, container.users, container.profiles, phone, container.fingerprint, container.sync, now, shiftOver,
+                s.user, catalog, orders, shifts, container.users, container.profiles, phone, container.fingerprint, container.appearance, container.sync, now, shiftOver,
                 onSwitchUser = switchUser,
                 onRemoveFromPhone = {
                     if (pending > 0) waiting = true

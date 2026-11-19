@@ -50,3 +50,22 @@
 
   color-scheme: dark;
 }
+
+/* Light appearances (Settings → Appearance; lib/appearance.ts). Same identity, a deeper bronze for
+   the gold and darker status colours so text keeps WCAG AA contrast on the light backgrounds. */
+:root[data-theme='cream'] {
+  --bg: #f7f2e7; --surface: rgba(255, 253, 248, 0.92); --text: #2a2416;
+  --gold: #85671c; --gold-tint: rgba(133, 103, 28, 0.09); --desc: #7d6330;
+  --muted: #6e6045; --muted-2: #7e7058; --faint: #9a8d70; --soft-text: #3a3222;
+  --line: #e3d9c3; --line-strong: #cdbf9f; --line-faint: #ece4d2;
+  --green: #3d6e3d; --rust: #9a4526; --slate: #435b8a; --error: #b8320a;
+  color-scheme: light;
+}
+:root[data-theme='white'] {
+  --bg: #ffffff; --surface: rgba(250, 248, 243, 0.92); --text: #141209;
+  --gold: #8c6d22; --gold-tint: rgba(140, 109, 34, 0.08); --desc: #7a6233;
+  --muted: #665d4c; --muted-2: #7a715f; --faint: #9d9685; --soft-text: #2a2619;
+  --line: #e8e4da; --line-strong: #d3cdbf; --line-faint: #f0ede6;
+  --green: #3d6e3d; --rust: #9a4526; --slate: #435b8a; --error: #b8320a;
+  color-scheme: light;
+}

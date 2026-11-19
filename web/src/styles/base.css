@@ -102,7 +102,7 @@ button.primary {
   padding: 10px 22px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 400;
   border: var(--hairline) solid var(--gold); color: var(--gold); background: var(--gold-tint);
 }
-button.primary:hover:not(:disabled) { background: rgba(201, 168, 76, 0.16); }
+button.primary:hover:not(:disabled) { background: color-mix(in srgb, var(--gold) 16%, transparent); }
 button.link { background: none; border: none; color: var(--muted); font-size: 13px; padding: 4px 0; }
 button.link:hover:not(:disabled) { color: var(--gold); }
 
@@ -167,7 +167,7 @@ button.link.add { margin-top: var(--s-3); }
 .board-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: var(--s-4); margin-top: var(--s-6); align-items: start; }
 .board-card { border: 1px solid var(--line-strong); padding: var(--s-5); display: flex; flex-direction: column; gap: var(--s-3); background: var(--bg); }
 .board-card.is-new { border: 2px solid var(--gold); box-shadow: 0 0 0 4px var(--gold-tint); animation: pulse 1.6s ease-in-out 3; }
-.board-card.is-changed { border: 2px solid var(--error); box-shadow: 0 0 0 4px rgba(237, 60, 13, 0.12); animation: pulse 1.2s ease-in-out 4; }
+.board-card.is-changed { border: 2px solid var(--error); box-shadow: 0 0 0 4px color-mix(in srgb, var(--error) 12%, transparent); animation: pulse 1.2s ease-in-out 4; }
 .board-card.is-cancelled .round-lines { opacity: .6; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 10px transparent; } }
 @media (prefers-reduced-motion: reduce) { .board-card { animation: none !important; } }
@@ -192,7 +192,7 @@ button.link.add { margin-top: var(--s-3); }
 .change { color: var(--error); font-size: 16px; display: flex; flex-direction: column; gap: 2px; }
 .board-actions { display: flex; gap: var(--s-3); justify-content: flex-end; margin-top: var(--s-2); }
 .board-actions button.primary { font-size: 13px; padding: 12px 24px; }
-.board-actions button.serve { border-color: var(--slate); color: var(--slate); background: rgba(106, 122, 154, 0.1); }
+.board-actions button.serve { border-color: var(--slate); color: var(--slate); background: color-mix(in srgb, var(--slate) 10%, transparent); }
 
 /* ── Table overview ── */
 a.link-button { color: var(--muted); font-size: 13px; text-decoration: none; }
@@ -207,13 +207,13 @@ a.link-button:hover { color: var(--gold); }
 .status-tile .tile-status { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
 .status-tile .tile-due { font-size: 14px; color: var(--soft-text); }
 .status-tile.selected { outline: 2px solid var(--text); outline-offset: 2px; }
-.status-preparing { border: 2px solid var(--status-preparing); background: rgba(201, 168, 76, 0.10); }
+.status-preparing { border: 2px solid var(--status-preparing); background: color-mix(in srgb, var(--gold) 10%, transparent); }
 .status-preparing .tile-status { color: var(--status-preparing); }
-.status-served { border: 2px solid var(--status-served); background: rgba(106, 122, 154, 0.10); }
+.status-served { border: 2px solid var(--status-served); background: color-mix(in srgb, var(--slate) 10%, transparent); }
 .status-served .tile-status { color: var(--status-served); }
-.status-partiallyPaid { border: 2px solid var(--status-partially-paid); background: rgba(154, 90, 58, 0.12); }
+.status-partiallyPaid { border: 2px solid var(--status-partially-paid); background: color-mix(in srgb, var(--rust) 12%, transparent); }
 .status-partiallyPaid .tile-status { color: var(--status-partially-paid); }
-.status-paid { border: 2px solid var(--status-paid); background: rgba(106, 154, 106, 0.10); }
+.status-paid { border: 2px solid var(--status-paid); background: color-mix(in srgb, var(--green) 10%, transparent); }
 .status-paid .tile-status { color: var(--status-paid); }
 .status-text-free { color: var(--muted); }
 .status-text-preparing { color: var(--status-preparing); }
@@ -228,7 +228,7 @@ a.link-button:hover { color: var(--gold); }
 .detail-round .round-lines li { font-size: 16px; }
 .detail-round-meta { font-size: 13px; color: var(--muted); }
 .detail-round.round-cancelled { opacity: .55; }
-button.primary.serve { align-self: flex-end; border-color: var(--slate); color: var(--slate); background: rgba(106, 122, 154, 0.1); }
+button.primary.serve { align-self: flex-end; border-color: var(--slate); color: var(--slate); background: color-mix(in srgb, var(--slate) 10%, transparent); }
 @media (max-width: 900px) {
   .overview { flex-direction: column; }
   .table-detail { width: 100%; }
