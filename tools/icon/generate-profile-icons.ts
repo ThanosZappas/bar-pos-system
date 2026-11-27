@@ -77,4 +77,33 @@ export const PROFILE_ICONS: Record<string, readonly string[]> = ${JSON.stringify
 `,
 );
 
+// A preview sheet for the README: every icon in gold on the app's background.
+{
+  const cols = 8;
+  const cell = 72;
+  const pad = 16;
+  const rows = Math.ceil(ids.length / cols);
+  const width = cols * cell + pad * 2;
+  const height = rows * cell + pad * 2;
+  const tiles = ids
+    .map((id, i) => {
+      const x = pad + (i % cols) * cell + 12;
+      const y = pad + Math.floor(i / cols) * cell + 12;
+      const paths = source.icons[id]!.map((d) => `<path d="${d}"/>`).join('');
+      return `<rect x="${x - 4}" y="${y - 4}" width="56" height="56" fill="none" stroke="#4a3f25"/><g transform="translate(${x + 6} ${y + 6}) scale(1.5)">${paths}</g>`;
+    })
+    .join('\n  ');
+  writeFileSync(
+    join(root, 'design/icons/profile-icons-preview.svg'),
+    `<!-- ${header} -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">
+  <rect width="${width}" height="${height}" rx="12" fill="#111008"/>
+  <g fill="none" stroke="#c9a84c" stroke-width="${source.strokeWidth}" stroke-linecap="round" stroke-linejoin="round">
+  ${tiles}
+  </g>
+</svg>
+`,
+  );
+}
+
 console.log(`${ids.length} profile icons → Android drawables, ProfileIconSet.kt, web/src/ui/profileIconSet.ts`);

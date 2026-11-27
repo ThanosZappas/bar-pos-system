@@ -1,21 +1,100 @@
-# Negroni Bar Lab
+<p align="center">
+  <img src="design/icon/icon.svg" width="132" alt="Negroni Bar Lab app icon">
+</p>
 
-Private order-taking system for Negroni Bar Lab (Κολοκοτρώνη 74–76, Piraeus):
+<h1 align="center">Negroni Bar Lab</h1>
 
-- an **Android app** for servers and the barman: tables, menu, orders, payments, order board;
-- a **web dashboard** for the barman's laptop: live order board with sound, tables,
-  payments, and all admin work (users, menu, tables, settings);
-- a **Firebase backend** on the free Spark plan: Auth and Firestore (region `europe-west8`,
-  Milan) with role-based security rules;
-- a **Cloudflare Worker** (free plan) with the server functions: user management, PIN
-  sign-in, phones, pictures, moving tables. The dashboard is hosted on Cloudflare too.
+<p align="center">
+  <b>Offline-first ordering and payments for a cocktail bar in Piraeus.</b><br>
+  An Android app for the floor, a live dashboard for the bar, and a serverless backend that runs on free plans.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Android-Kotlin%20%C2%B7%20Jetpack%20Compose-3DDC84?logo=android&logoColor=white" alt="Android, Kotlin, Jetpack Compose">
+  <img src="https://img.shields.io/badge/Dashboard-TypeScript%20%C2%B7%20Preact-3178C6?logo=typescript&logoColor=white" alt="TypeScript, Preact">
+  <img src="https://img.shields.io/badge/Firebase-Auth%20%C2%B7%20Firestore-FFCA28?logo=firebase&logoColor=black" alt="Firebase Auth and Firestore">
+  <img src="https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white" alt="Cloudflare Workers">
+  <img src="https://img.shields.io/badge/licence-all%20rights%20reserved-555" alt="All rights reserved">
+</p>
+
+---
+
+## What it does
+
+| On the phone (servers, barman) | On the dashboard (owner) |
+|---|---|
+| 👥 **Profile sign-in**: a grid of staff faces, a 4-digit PIN or fingerprint, once per shift | 📋 **Live order board** with sound, waiting times and highlighted changes |
+| 🍸 **Orders by table**: two-level menu with search, notes, edit or cancel while preparing | 💶 **Payments and closed bills** for tonight, cash and card totals |
+| 📶 **Works offline**: orders and payments queue on the phone and sync without duplicates | 📈 **Analytics** by day, week, month or year: income, best sellers, busy hours |
+| 💳 **Split payments**, reversals, a non-fiscal bill summary, moving guests between tables | 👤 **Staff**: rights per server, PIN resets, phones, pictures, shift permission |
+| 🚫 **Sold-out switch** any staff member can flip, seen on every phone at once | 🍋 **Menu editor**: sections, prices, hiding, sold out |
+| 🌗 **Dark, cream or white** look, English or Greek, per person | 🌗 The same looks and languages |
+
+<p align="center">
+  <img src="design/icons/profile-icons-preview.svg" width="620" alt="The sixteen profile icons in gold line style">
+  <br><sub>Profile icons, drawn in the menu's gold line style (staff can also upload a photo).</sub>
+</p>
+
+## How it fits together
+
+```mermaid
+flowchart LR
+  subgraph Floor["On the floor"]
+    A["📱 Android app<br/>Kotlin · Compose<br/>offline queue"]
+  end
+  subgraph Bar["At the bar"]
+    D["💻 Dashboard<br/>TypeScript · Preact"]
+  end
+  subgraph Firebase["Firebase (free Spark plan)"]
+    AU["Auth<br/>username + password"]
+    FS[("Firestore · Milan<br/>security rules")]
+  end
+  subgraph CF["Cloudflare (free plan)"]
+    W["Worker<br/>users · PINs · phones · tables"]
+    P["Static site<br/>the dashboard files"]
+  end
+  A -- "live data, offline sync" --> FS
+  D -- "live data" --> FS
+  A -- "sign in" --> AU
+  D -- "sign in" --> AU
+  A -- "callable functions" --> W
+  D -- "callable functions" --> W
+  W -- "admin REST + WebCrypto" --> FS
+  W -- "custom tokens" --> AU
+  P -. "serves" .-> D
+```
+
+- **Offline first:** every order and payment is written with a client-made id, so a phone that
+  lost Wi-Fi keeps working and syncs later with nothing lost and nothing twice.
+- **Security in the database:** roles, rights per server and shift permission are checked by
+  Firestore rules on every write (68 rules tests), not only hidden in the app.
+- **PINs done carefully:** checked on the server, salted PBKDF2 with a secret pepper, a lockout
+  counted in a transaction, and only from a phone that was first registered with a password.
+- **€0 to run:** no card on file anywhere; the server functions are a Cloudflare Worker that talks
+  to Firebase over REST with WebCrypto, so the Firebase free plan is enough.
+
+<details>
+<summary><b>Project details</b>: the bar, live addresses, design source</summary>
+
+Built for Negroni Bar Lab (Κολοκοτρώνη 74–76, Piraeus). Not distributed through the Play Store:
+the APK is installed from the development laptop. The look (colours, fonts, spacing) comes from
+https://www.barlab.gr/menu.html, see [design/tokens.md](design/tokens.md).
 
 **Live:** dashboard https://negroni-bar-lab.thanoszapp.workers.dev · server functions
 https://negroni-bar-lab-api.thanoszapp.workers.dev · Firebase project `ni-bar-lab`.
 
-Not distributed through the Play Store: the debug APK is installed from this laptop.
-The look (colours, fonts, spacing) comes from https://www.barlab.gr/menu.html, see
-[design/tokens.md](design/tokens.md).
+| Part | Folder |
+|---|---|
+| Android app | [`android/`](android/) |
+| Dashboard | [`web/`](web/) |
+| Server functions (Cloudflare Worker) | [`worker/`](worker/) |
+| Firestore rules and their tests | [`firebase/`](firebase/) |
+| Seed data, menu import | [`tools/seed/`](tools/seed/) |
+| Look and feel | [`design/`](design/) |
+
+</details>
+
+---
 
 **Contents:** [Try it without a Firebase project](#try-it-without-a-firebase-project) ·
 [First-time setup](#first-time-setup) ·
